@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovation Command Center</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #020c1b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridScroll 20s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+
+    /* Radial glow */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0, 100, 180, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 4rem;
+    }
+
+    /* Corner brackets */
+    .frame {
+      position: relative;
+      padding: 3rem 4rem;
+    }
+
+    .frame::before,
+    .frame::after,
+    .frame .corner-bl,
+    .frame .corner-tr {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: #00d4ff;
+      border-style: solid;
+    }
+
+    .frame::before {
+      top: 0; left: 0;
+      border-width: 2px 0 0 2px;
+    }
+
+    .frame::after {
+      bottom: 0; right: 0;
+      border-width: 0 2px 2px 0;
+    }
+
+    .frame .corner-bl {
+      bottom: 0; left: 0;
+      border-width: 0 0 2px 2px;
+    }
+
+    .frame .corner-tr {
+      top: 0; right: 0;
+      border-width: 2px 2px 0 0;
+    }
+
+    .label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4em;
+      color: #00d4ff;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow:
+        0 0 20px rgba(0, 212, 255, 0.6),
+        0 0 60px rgba(0, 212, 255, 0.3),
+        0 0 100px rgba(0, 150, 255, 0.2);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 20px rgba(0,212,255,0.6), 0 0 60px rgba(0,212,255,0.3), 0 0 100px rgba(0,150,255,0.2); }
+      50%       { text-shadow: 0 0 30px rgba(0,212,255,0.9), 0 0 80px rgba(0,212,255,0.5), 0 0 140px rgba(0,150,255,0.4); }
+    }
+
+    .divider {
+      margin: 1.5rem auto;
+      width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: rgba(0, 212, 255, 0.6);
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00ff88;
+      box-shadow: 0 0 8px #00ff88;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="frame">
+      <div class="corner-bl"></div>
+      <div class="corner-tr"></div>
+      <p class="label">System Online</p>
+      <h1 class="title">Innovation<br>Command Center</h1>
+      <div class="divider"></div>
+      <div class="status">
+        <div class="dot"></div>
+        <span>All systems operational</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
